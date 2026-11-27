@@ -1,0 +1,27 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: relearn
+      POSTGRES_PASSWORD: relearn
+      POSTGRES_DB: relearn
+    ports: ["5432:5432"]
+    volumes: ["relearn_db:/var/lib/postgresql/data"]
+  api:
+    build: ./apps/api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://relearn:relearn@db:5432/relearn
+    ports: ["8000:8000"]
+    depends_on: [db]
+    volumes: ["./uploads:/app/uploads"]
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    ports: ["5173:4173"]
+    depends_on: [api]
+volumes:
+  relearn_db:

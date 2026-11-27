@@ -1,0 +1,3 @@
+# Optional Arabic scanned-page fallback. Install only when ENABLE_PADDLE_OCR=1.
+paddlepaddle==3.2.2
+paddleocr==3.7.0

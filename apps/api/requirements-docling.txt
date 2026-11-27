@@ -1,0 +1,2 @@
+# Optional CPU PDF structure parser. Install only when ENABLE_DOCLING=1.
+docling==2.154.0

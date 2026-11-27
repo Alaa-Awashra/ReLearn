@@ -1,0 +1,1 @@
+{"name":"relearn","private":true,"workspaces":["apps/web"],"scripts":{"dev":"npm run dev -w apps/web","build":"npm run build -w apps/web","test":"npm run test -w apps/web"},"devDependencies":{"playwright":"^1.65.1","prettier":"^3.10.1"},"overrides":{"glob":"14.0.2","minimatch":"11.0.1"}}

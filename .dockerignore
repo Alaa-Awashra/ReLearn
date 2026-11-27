@@ -1,0 +1,9 @@
+node_modules
+apps/web/dist
+apps/api/.venv
+apps/api/relearn.db
+apps/api/uploads
+artifacts
+.env
+__pycache__
+.pytest_cache
